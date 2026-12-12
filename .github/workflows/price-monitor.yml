@@ -1,0 +1,76 @@
+# 價格監控排程範例（GitHub Actions）
+#
+# 預設「不會自動執行」：只保留 workflow_dispatch（手動觸發）。
+# 要啟用每日排程，請取消下方 schedule 的註解。
+# 注意：GitHub 會自動停用「60 天沒有任何活動」的公開 repo 排程。
+name: price-monitor
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   # 每天 UTC 01:00 = 台北時間 09:00
+  #   - cron: "0 1 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 還原上一次快照（用於比對價格）
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: snapshot-${{ github.run_id }}
+          restore-keys: snapshot-
+
+      - name: 寫入 Google 服務帳戶金鑰（若有設定）
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SA_JSON" ]; then
+            mkdir -p "$RUNNER_TEMP/creds"
+            printf '%s' "$GOOGLE_SA_JSON" > "$RUNNER_TEMP/creds/service_account.json"
+            echo "GOOGLE_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/creds/service_account.json" >> "$GITHUB_ENV"
+          fi
+
+      - name: 執行監控（dry-run，不寄信）
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: python -m price_monitor --dry-run
+
+      # 真的要寄信時，改用下面這段（並在 repo Settings → Secrets 設定 SMTP_*）：
+      # - name: 執行監控並寄信
+      #   env:
+      #     GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+      #     SMTP_HOST: ${{ secrets.SMTP_HOST }}
+      #     SMTP_PORT: "587"
+      #     SMTP_USER: ${{ secrets.SMTP_USER }}
+      #     SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+      #     EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+      #     EMAIL_TO: ${{ secrets.EMAIL_TO }}
+      #   run: python -m price_monitor --send
+
+      - name: 儲存這次快照
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: snapshot-${{ github.run_id }}
+
+      - name: 上傳輸出檔
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-monitor-output
+          path: output/

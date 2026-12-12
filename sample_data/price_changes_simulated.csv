@@ -1,0 +1,7 @@
+﻿product_id,title,change_type,old_price,new_price,diff,pct,old_availability,new_availability,url
+962,Behind Closed Doors,price_drop,52.22,43.11,-9.11,-17.45,In stock,In stock,https://books.toscrape.com/catalogue/behind-closed-doors_962/index.html
+977,Chase Me (Paris Nights #2),price_drop,25.27,21.66,-3.61,-14.29,In stock,In stock,https://books.toscrape.com/catalogue/chase-me-paris-nights-2_977/index.html
+946,Thirst,price_drop,17.27,14.17,-3.1,-17.95,In stock,In stock,https://books.toscrape.com/catalogue/thirst_946/index.html
+984,Olio,price_rise,23.88,26.11,2.23,9.34,In stock,In stock,https://books.toscrape.com/catalogue/olio_984/index.html
+989,Shakespeare's Sonnets,price_rise,20.66,22.35,1.69,8.18,In stock,In stock,https://books.toscrape.com/catalogue/shakespeares-sonnets_989/index.html
+980,In Her Wake,availability,12.84,12.84,0.0,0.0,In stock,Out of stock,https://books.toscrape.com/catalogue/in-her-wake_980/index.html

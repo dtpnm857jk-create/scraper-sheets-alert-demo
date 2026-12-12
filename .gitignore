@@ -1,0 +1,27 @@
+# 機密與本機設定
+.env
+.env.*
+!.env.example
+*.json
+!package.json
+credentials/
+secrets/
+service_account*.json
+
+# 執行時產生的資料
+data/
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# 編輯器 / 系統
+.vscode/
+.idea/
+.DS_Store

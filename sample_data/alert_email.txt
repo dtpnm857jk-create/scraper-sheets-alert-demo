@@ -1,0 +1,20 @@
+※ 本信件的價格變動為「模擬示範資料」，不是網站真實變動。
+
+價格監控通知  產生時間：2026-12-12 13:08:22 CST
+資料來源：https://books.toscrape.com/
+共 6 項變動
+
+- [降價] Behind Closed Doors：£52.22 → £43.11（-9.11，-17.45%）
+    https://books.toscrape.com/catalogue/behind-closed-doors_962/index.html
+- [降價] Chase Me (Paris Nights #2)：£25.27 → £21.66（-3.61，-14.29%）
+    https://books.toscrape.com/catalogue/chase-me-paris-nights-2_977/index.html
+- [降價] Thirst：£17.27 → £14.17（-3.10，-17.95%）
+    https://books.toscrape.com/catalogue/thirst_946/index.html
+- [漲價] Olio：£23.88 → £26.11（+2.23，+9.34%）
+    https://books.toscrape.com/catalogue/olio_984/index.html
+- [漲價] Shakespeare's Sonnets：£20.66 → £22.35（+1.69，+8.18%）
+    https://books.toscrape.com/catalogue/shakespeares-sonnets_989/index.html
+- [庫存狀態改變] In Her Wake：In stock → Out of stock
+    https://books.toscrape.com/catalogue/in-her-wake_980/index.html
+
+-- 此信由 scraper-sheets-alert-demo 自動產生
