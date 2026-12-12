@@ -43,7 +43,7 @@ flowchart LR
 ├── sample_data/         # 實際執行爬蟲產生的示範資料
 ├── tests/               # pytest 測試（不需網路、不需憑證）
 ├── scripts/make_sample_data.sh
-├── .github/workflows/price-monitor.yml   # 排程範例（預設只可手動觸發）
+├── docs/github-actions/price-monitor.yml   # GitHub Actions 排程範例（預設只可手動觸發，需手動複製才會生效）
 ├── .env.example
 ├── requirements.txt
 └── LICENSE              # MIT
@@ -156,7 +156,7 @@ bash scripts/make_sample_data.sh
 
 **Windows 工作排程器**：建立基本工作 → 每天 → 啟動程式 `C:\path\.venv\Scripts\python.exe`，引數 `-m price_monitor --send`，開始位置填專案資料夾。
 
-**GitHub Actions**：範例在 [`.github/workflows/price-monitor.yml`](.github/workflows/price-monitor.yml)。**預設只保留手動觸發（`workflow_dispatch`），不會自動執行**；要每天自動跑，取消檔案中 `schedule` 的註解。Google 金鑰與 SMTP 設定請放在 repo 的 Secrets，不要寫進程式。若要把上次快照帶到下一次執行，範例使用 Actions cache 保存 `data/`。
+**GitHub Actions**：範例檔放在 [`docs/github-actions/price-monitor.yml`](docs/github-actions/price-monitor.yml)，**repo 內沒有 `.github/workflows/`，所以不會自動執行**。要啟用時，把這個檔案複製到 `.github/workflows/price-monitor.yml` 並提交（需要有 `workflow` 權限的帳號或 token），之後可在 Actions 頁面手動觸發。**預設只保留手動觸發（`workflow_dispatch`），不會自動執行**；要每天自動跑，取消檔案中 `schedule` 的註解。Google 金鑰與 SMTP 設定請放在 repo 的 Secrets，不要寫進程式。若要把上次快照帶到下一次執行，範例使用 Actions cache 保存 `data/`。
 
 建議頻率：價格監控通常每天 1～數次即可，不要高頻爬取。
 
